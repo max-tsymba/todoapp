@@ -1,0 +1,24 @@
+// Top-level build file
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // обновляем AGP до 4.2.2 (совместим с Gradle 6.7.1)
+        classpath 'com.android.tools.build:gradle:4.2.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// безопаснее через register (и совместимо)
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
